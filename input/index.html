@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Input Kecamatan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Metal+Mania&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a0000;
+            background-image: url('https://www.transparenttextures.com/patterns/cracks.png');
+            font-family: 'Metal Mania', cursive;
+            color: #ff4500;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000;
+        }
+
+        .form-container {
+            background: rgba(10, 0, 0, 0.8);
+            padding: 40px;
+            border-radius: 10px;
+            border: 2px solid #ff4500;
+            box-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000 inset;
+            width: 400px;
+        }
+
+        h2 {
+            font-family: 'Creepster', cursive;
+            font-size: 3em;
+            text-align: center;
+            color: #ff6347;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #ff0000, 0 0 15px #ff0000, 0 0 20px #ff0000;
+        }
+
+        label {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ff4500;
+            background-color: #330000;
+            color: #ffdead;
+            border-radius: 5px;
+            font-family: 'Metal Mania', cursive;
+            font-size: 1em;
+            box-shadow: 0 0 5px #ff0000 inset;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #ff6347;
+            box-shadow: 0 0 10px #ff4500, 0 0 15px #ff4500 inset;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff4500;
+            border: none;
+            border-radius: 5px;
+            color: #1a0000;
+            font-family: 'Creepster', cursive;
+            font-size: 1.8em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px #000;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #ff6347;
+            color: #000;
+            box-shadow: 0 0 20px #ff4500;
+        }
+
+        #informasi {
+            text-align: center;
+            color: #ff0000;
+            font-size: 1.2em;
+            margin-top: 20px;
+            font-weight: bold;
+            text-shadow: 0 0 5px #ff0000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Form Input Kecamatan</h2>
+        <form action="input.php" method="post" onsubmit="return validateForm()">
+            <label for="nama_kecamatan">Nama Kecamatan:</label>
+            <input type="text" id="nama_kecamatan" name="nama_kecamatan" required>
+
+            <label for="longitude">Longitude:</label>
+            <input type="text" id="longitude" name="longitude" required>
+
+            <label for="latitude">Latitude:</label>
+            <input type="text" id="latitude" name="latitude" required>
+
+            <label for="luas">Luas:</label>
+            <input type="text" id="luas" name="luas" required>
+
+            <label for="Jumlah_Penduduk">Jumlah Penduduk:</label>
+            <input type="text" id="Jumlah_Penduduk" name="Jumlah_Penduduk" required>
+
+            <input type="submit" value="Kirim ke form Kecamatan">
+        </form>
+        <p id="informasi"></p>
+    </div>
+
+    <script>
+        function validateForm() {
+            let luas = document.getElementById("luas").value;
+            let penduduk = document.getElementById("Jumlah_Penduduk").value;
+            let text = "";
+
+            if (isNaN(luas) || parseFloat(luas) < 0) {
+                text = "Data Luas harus berupa angka dan tidak boleh negatif!";
+                document.getElementById("informasi").innerHTML = text;
+                return false;
+            }
+
+            if (isNaN(penduduk) || parseInt(penduduk) < 0) {
+                text = "Jumlah Penduduk harus berupa angka dan tidak boleh negatif!";
+                document.getElementById("informasi").innerHTML = text;
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</body>
+
+</html>
